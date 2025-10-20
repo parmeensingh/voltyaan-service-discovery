@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: ApiGateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: ride-service
+          uri: lb://rideservice
+          predicates:
+            - Path=/ride/**
+        - id: driver-service
+          uri: lb://driverservice
+          predicates:
+            - Path=/driver/**
+        - id: passenger-service
+          uri: lb://passengerservice
+          predicates:
+            - Path=/passenger/**
+        - id: payment-service
+          uri: lb://paymentservice
+          predicates:
+            - Path=/payment/**
+        - id: trip-service
+          uri: lb://tripservice
+          predicates:
+            - Path=/trip/**
+
+server:
+  port: 8080
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

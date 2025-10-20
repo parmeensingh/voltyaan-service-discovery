@@ -1,0 +1,75 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 VoltYaan Project \'96 Progress Report\
+Date: 18-Oct-2025\
+\
+----------------------------------------\
+1. Project Setup\
+----------------------------------------\
+- Project Name: VoltYaan\
+- Microservices architecture chosen\
+- Backend stack: Java, Spring Boot, Maven, SQL, REST APIs, Kafka (to be implemented later)\
+- Git repository for service discovery created: https://github.com/parmeensingh/voltyaan-service-discovery\
+- Master branch initialized and code pushed successfully\
+- Personal Access Token (PAT) setup for Git authentication\
+\
+----------------------------------------\
+2. Service Discovery (Eureka Server)\
+----------------------------------------\
+- Eureka Server microservice created\
+- Dependencies added: \
+  - spring-boot-starter-web\
+  - spring-cloud-starter-netflix-eureka-server\
+  - spring-boot-starter-actuator\
+- `application.yml` configured with:\
+  - server.port: 8761\
+  - eureka.client.register-with-eureka: false\
+  - eureka.client.fetch-registry: false\
+- Eureka Server started successfully\
+- Dashboard accessible at: http://localhost:8761/\
+- Verified server running\
+\
+----------------------------------------\
+3. Ride Service Microservice\
+----------------------------------------\
+- Ride Service microservice created\
+- Dependencies added:\
+  - spring-boot-starter-web\
+  - spring-cloud-starter-netflix-eureka-client\
+  - spring-boot-starter-actuator\
+- `spring.application.name` set to: RideService\
+- `application.yml` configured with:\
+  - server.port: 8081\
+  - Eureka client defaultZone: http://localhost:8761/eureka/\
+- Main class created with @SpringBootApplication (no @EnableEurekaClient needed for Spring Cloud 2025)\
+- Ride Service successfully started and **registered with Eureka**\
+- Verified in Eureka dashboard: `RIDE-SERVICE` status UP\
+\
+----------------------------------------\
+4. Next Steps\
+----------------------------------------\
+1. Add simple REST endpoints in Ride Service for testing\
+2. Create Driver Service microservice and register with Eureka\
+3. Create User Service microservice and register with Eureka\
+4. Implement API Gateway to route requests to microservices\
+5. Introduce Kafka for messaging between microservices\
+6. Eventually, integrate front-end/mobile application\
+\
+----------------------------------------\
+Status Summary\
+----------------------------------------\
+- Service discovery: \uc0\u9989  Done\
+- Ride Service registration: \uc0\u9989  Done\
+- Driver Service: \uc0\u11036  Pending\
+- User Service: \uc0\u11036  Pending\
+- API Gateway: \uc0\u11036  Pending\
+- Kafka integration: \uc0\u11036  Pending\
+- Front-end integration: \uc0\u11036  Pending\
+\
+----------------------------------------\
+}
